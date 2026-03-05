@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<a href="/tasks/list">Home</a>
+<h1>Task Detail</h1>
+<p>{{ task.name }}</p>
+<p>{{ task.due_date }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    {{form }}
+    <input type="submit" name="sumbit" value ="Save Form">
+</form>
+{% endblock %}
