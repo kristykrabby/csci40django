@@ -13,13 +13,14 @@ class TaskGroupAdmin(admin.ModelAdmin):
 class TaskAdmin(admin.ModelAdmin):
     model = Task
     search_fields = ('name',)
-    list_display = ('name','due_date',)
+    list_display = ('name', 'due_date',)
     list_filter = ('due_date',)
 
     fieldsets = [
         ('Details', {
             'fields': [
-                ('name', 'taskgroup'), 'due_date'
+                ('name', 'taskgroup'), 'due_date',
+                'task_image'
             ]
         })
     ]

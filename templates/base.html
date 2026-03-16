@@ -1,6 +1,8 @@
-<html>
+<html lang="en">
+    {% load static %}
     <head>
         <title>Task App</title>
+        <link href="{% static 'main.css' %}" rel="stylesheets" type="text/css">
     </head>
     <body>
         {% if request.user.is_authenticated %}

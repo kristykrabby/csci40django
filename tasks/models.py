@@ -15,8 +15,16 @@ class Task(models.Model):
         on_delete=models.CASCADE,
         related_name='tasks'
     )
+
+    task_image = models.ImageField(
+        upload_to='images/',
+        null=True,
+        blank=True
+    )
+
     def __str__(self):
         return f"{self.name} due on {self.due_date}"
+    
     def get_absolute_url(self):
         return reverse('tasks:task_detail', args=[str(self.id)])
     

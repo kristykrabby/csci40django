@@ -41,12 +41,16 @@ class TaskListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['taskgroups'] = TaskGroup.objects.all()
-        context['form'] = TaskForm
+        context['form'] = TaskForm()
         return context
 
     def post(self, request, *args, **kwargs):
         form = TaskForm(request.POST)
+        print(form)
+        print(request.POST.get('task_image'))
+        print(request.POST)
         if form.is_valid():
+            print('yes')
             form.save()
         return self.get(request, *args, **kwargs)
 

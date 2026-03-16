@@ -1,8 +1,10 @@
 {% extends 'base.html' %}
-
+{% load static %}
 {% block content %}
+    <img src="{% static 'beach.jpg' %}">
     <h1>task list fafs</h1>
     <ul>
+        {{ task_list }}
         {% for task in task_list %}
         <li>
             <a href="{{ task.get_absolute_url }}">
@@ -12,9 +14,9 @@
         {% endfor %}
     </ul>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form }}
-        <input type="submit" name="submit" value="Save Form">
+        <input type="submit" value="Save Form">
     </form>
 {% endblock %}
