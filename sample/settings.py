@@ -29,6 +29,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
+CSFR_TRUSTED_ORIGINS = [""]
+CSFR_ALLOWED_ORIGINS = [""]
+CORS_ORIGINS_WHITELIST = [""]
 
 # Application definition
 
